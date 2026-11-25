@@ -1,0 +1,33 @@
+body {
+    margin: 20px;
+    padding: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: white;
+}
+#opciones {
+    background-color: white;
+    border: none;
+}
+#opciones a {
+    color: blue;
+    font-weight: normal;
+    text-decoration: underline;
+    margin-left: 20px;
+}
+#ejemplo {
+    color: black;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 40px;
+}
+.parrafo {
+    font-family: Georgia, 'Times New Roman', serif;
+}
+#pOculto {
+    display: none;
+}
+#marco {
+    display: inline;
+    border: none;
+    background-color: white;
+    padding: 0;
+}

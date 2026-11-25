@@ -15,6 +15,7 @@ const temaNormal=()=>{
 
     menu.style.backgroundColor = "lightblue";
     menu.style.border = "solid 2px blue";
+    
     enlaces.forEach(a =>{
         a.style.color = "blue";
         a.style.fontWeight = "bold";
