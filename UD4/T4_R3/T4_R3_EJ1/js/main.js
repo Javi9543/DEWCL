@@ -1,6 +1,6 @@
 const bodyEstilos = ()=> {
     document.body.style.margin = "0";
-    document.body.style.backgroundColor = "dimgray"
+    document.body.style.backgroundColor = "#1b1b1b"
 }
 
 const estiloContenedor = () => {
@@ -27,6 +27,7 @@ const generarCuadrados = () => {
         div.classList.add("cuadrado");
         div.style.padding = "6em";
         div.style.cursor = "pointer";
+        div.style.borderRadius = "10%"
         div.style.backgroundColor = coloresAleatorios();
         div.addEventListener("click", mostrarColor);
         contenedor.appendChild(div);
