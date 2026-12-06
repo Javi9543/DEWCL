@@ -1,9 +1,9 @@
-const getCookie = () => {
+export const leerCookie = (parametro) => {
     let cookies = document.cookie.split("; ");
 
     for (let i = 0; i < cookies.length; i++) {
         let elemento = cookies[i].split("=");
-        if (elemento[0] === "nombre") {
+        if (elemento[0] === parametro) {
             return decodeURIComponent(elemento[1]);
         }
         
@@ -12,18 +12,11 @@ const getCookie = () => {
     return null
 }
 
-export const saludo = () => {
-    let usuario = getCookie("nombre");
-    
-    if (!usuario) {
-        let nombre = prompt("Introduzca su nombre");
-        document.cookie = "nombre=" + encodeURIComponent(nombre) + "; max-age=300";
-    }
-    
-    let saludo = document.getElementById("saludo"); 
-    saludo.innerText = "Hola, " + getCookie("nombre")
+export const crearCookie = (identificador, valor, fechaExpiracion) => {
+    let nCookie = `${encodeURIComponent(identificador)}=${encodeURIComponent(valor)}; max-age=${fechaExpiracion}`;
+    document.cookie = nCookie;
 }
 
-export const cerrarSesion = () => {
-    document.cookie = "nombre= ; max-age=0";
+export const borrarCookie = (identificador) => {
+    document.cookie = `${encodeURIComponent(identificador)}=; max-age=0;`
 }
