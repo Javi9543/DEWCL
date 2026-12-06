@@ -4,7 +4,7 @@ const getCookie = () => {
     for (let i = 0; i < cookies.length; i++) {
         let elemento = cookies[i].split("=");
         if (elemento[0] === "nombre") {
-            return elemento[1];
+            return decodeURIComponent(elemento[1]);
         }
         
     }
@@ -17,10 +17,10 @@ export const saludo = () => {
     
     if (!usuario) {
         let nombre = prompt("Introduzca su nombre");
-        document.cookie = "nombre=" + nombre + "; max-age=60";
+        document.cookie = "nombre=" + encodeURIComponent(nombre) + "; max-age=300";
     }
     
-    let saludo = document.getElementById("saludo");
+    let saludo = document.getElementById("saludo"); 
     saludo.innerText = "Hola, " + getCookie("nombre")
 }
 
