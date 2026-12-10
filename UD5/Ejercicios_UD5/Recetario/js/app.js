@@ -24,10 +24,6 @@ let buscador = () => {
     });
 }
 
-let filtrar = () =>{
-    
-}
-
 (function(){
     console.log('app.js en funcionamiento');
     formatearRecetas(db.recetas);
