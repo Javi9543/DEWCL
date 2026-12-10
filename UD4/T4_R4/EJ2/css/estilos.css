@@ -1,0 +1,17 @@
+body {
+    margin-top: 14.7%;
+    background-color: pink;
+    text-align: center;
+}
+
+#usuario{
+    background-color: pink;
+    border: none;
+    font-size: 30px;
+    margin-left: 233px;
+} 
+hr{
+    width: 800px;
+    border: solid 3px;
+    background-color: white;
+}
