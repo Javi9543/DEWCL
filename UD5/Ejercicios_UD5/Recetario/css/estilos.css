@@ -1,0 +1,15 @@
+#content{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 10px;  
+    align-items: center;
+}
+
+#content div {
+    border: solid 4px brown;
+    border-radius: 20px;
+    text-align: center;
+    padding: 20px;
+}
+
