@@ -1,0 +1,27 @@
+{
+  "pilotos": [
+    {
+      "id": "1",
+      "nombre": "Fernando Alonso",
+      "numero": 14,
+      "equipo": "Aston Martin",
+      "pais": "España"
+    },
+    {
+      "nombre": "Bortoleto",
+      "numero": "44",
+      "equipo": "Audi ",
+      "pais": "Britanico",
+      "id": "2",
+      "nacionalidad": "Brasil"
+    },
+    {
+      "id": "3",
+      "nombre": "Max Verstappen",
+      "numero": "33",
+      "equipo": "Mercedes",
+      "pais": "Países Bajos"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
