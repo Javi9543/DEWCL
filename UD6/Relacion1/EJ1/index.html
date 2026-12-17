@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD Pilotos</title>
+  </head>
+  <body>
+    
+    <h3>Para Modificar o Crear, introduzca los valores necesarios en los siguientes campos: </h3>
+    <p>* Si se quiere modificar uno, o varios campos concretos pulsar "Modificar piloto con los campos rellenos" *</p>
+    <label for="nombre-piloto">Nombre: </label>
+    <input type="text" id="nombre-piloto"><br>
+
+    <label for="dorsal-piloto">Dorsal: </label>
+    <input type="number" id="dorsal-piloto"><br>
+
+    <label for="equipo-piloto">Equipo: </label>
+    <input type="text" id="equipo-piloto"><br>
+
+    <label for="pais-piloto">Nacionalidad: </label>
+    <input type="text" id="pais-piloto"><br>
+
+    <br><br>
+    
+    <button id="aniadir-objeto">Añadir Elemento</button>
+    <br><br>
+
+    <table id="pilotos" border="1" style="text-align: center;">
+      <thead>
+        <tr>
+          <th>Id Piloto</th>
+          <th>Nombre</th>
+          <th>Dorsal</th>
+          <th>Equipo</th>
+          <th>Nacionalidad</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-pilotos"></tbody>
+    </table>
+
+    <br><br>
+    <label for="id-piloto">Id del piloto a tratar</label>
+    <input type="text" name="id-piloto" id="id-piloto"><br>
+
+    <br>
+    <h4>Acciones a poder realizar</h4>
+
+    <button id="borrar-objeto">Borrar Piloto</button>
+    <button id="buscar-piloto">Buscar Piloto</button>
+    <button id="modificar-piloto">Modificar Piloto Completo </button>
+    <button id="modificar-campos">Modificar Piloto con los campos rellenos</button>
+
+    <script  type="module" src="js/app.js"></script>
+  </body>
+</html>
