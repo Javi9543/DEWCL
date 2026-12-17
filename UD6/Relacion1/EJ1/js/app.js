@@ -39,7 +39,6 @@ const buscarElementoPorId = async (event) => {
     let respuesta = await pilotoBuscado.json()
 
     verContenido([respuesta]);
-    await cargarAPI();
 }
 
 
@@ -100,7 +99,7 @@ const modificarElementos = async (event) => {
     }
 
     if (nacionalidad.value !== ""){
-        pilotoModificado.nacionalidad = nacionalidad.value;
+        pilotoModificado.pais = nacionalidad.value;
     }
 
     await fetch(`${API}/pilotos/${id.value}`, {
