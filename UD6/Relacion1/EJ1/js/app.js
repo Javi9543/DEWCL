@@ -1,4 +1,4 @@
-import { cargarPilotos } from "./api.js"
+import { cargarPilotos, API } from "./api.js"
 
 //recojo los campos del formulario
 let id = document.getElementById("id-piloto")
@@ -8,13 +8,14 @@ let equipo = document.getElementById("equipo-piloto")
 let nacionalidad = document.getElementById("pais-piloto")
 
 const cargarAPI = async () => {
-    let datos = await cargarPilotos(`http://localhost:3000/pilotos`)
+    let datos = await cargarPilotos(`${API}/pilotos`)
     verContenido(datos);
 }
 
 //1. GET Ver Pilotos
 const verContenido = (pilotos) => {
-    let tabla = document.getElementById("pilotos")
+    let tabla = document.getElementById("tabla-pilotos")
+    tabla.innerHTML = "";
     
     pilotos.forEach(piloto => {
         let fila = document.createElement("tr");
@@ -34,11 +35,11 @@ const verContenido = (pilotos) => {
 const buscarElementoPorId = async (event) => {
     event.preventDefault();
 
-    let pilotoBuscado = await fetch(`http://localhost:3000/pilotos/${id.value}`);
+    let pilotoBuscado = await fetch(`${API}/pilotos/${id.value}`);
     let respuesta = await pilotoBuscado.json()
 
-    verPilotos([respuesta]);
-
+    verContenido([respuesta]);
+    await cargarAPI();
 }
 
 
@@ -53,15 +54,18 @@ const aniadirElemento = async(event) => {
         "pais": nacionalidad.value
     }
 
-    await fetch("http://localhost:3000/pilotos", {
+    await fetch(`${API}/pilotos`, {
         method: "POST",
         headers: {"Content-type": "application/json"},
         body: JSON.stringify(nuevoPiloto)
     });
+    await cargarAPI();
 }
 
 // PUT modificar un piloto completo
 const modificarElemento = async(event) => {
+    event.preventDefault();
+
     let modificarPiloto = {
         "nombre": nombre.value,
         "numero": dorsal.value,
@@ -69,11 +73,12 @@ const modificarElemento = async(event) => {
         "pais": nacionalidad.value
     }
 
-    await fetch(`http://localhost:3000/pilotos/${id.value}`, {
+    await fetch(`${API}/pilotos/${id.value}`, {
         method: "PUT",
         headers: {"Content-type": "application/json"},
         body: JSON.stringify(modificarPiloto)
     });
+    await cargarAPI();
 
 }
 
@@ -98,20 +103,22 @@ const modificarElementos = async (event) => {
         pilotoModificado.nacionalidad = nacionalidad.value;
     }
 
-    await fetch(`http://localhost:3000/pilotos/${id.value}`, {
+    await fetch(`${API}/pilotos/${id.value}`, {
         method: "PATCH",
         headers: {"Content-type":"application/json"},
         body: JSON.stringify(pilotoModificado)
     });
+    await cargarAPI();
 }
 //DELETE eliminar piloto 
 const borrarElemento =  async(event) => {
     event.preventDefault();
     
-    await fetch(`http://localhost:3000/pilotos/${id.value}`,{
+    await fetch(`${API}/pilotos/${id.value}`,{
         method: "DELETE"
     })
     
+    await cargarAPI();
 }
 
 
